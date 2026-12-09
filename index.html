@@ -3837,6 +3837,367 @@
       transform: translateY(-4px);
     }
 
+    /* ===== PRESENTATION / PUBLICATION ===== */
+    .presentation-section {
+      position: relative;
+      scroll-margin-top: 90px;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(106, 0, 255, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(0, 255, 240, 0.08) 0%, transparent 60%),
+        rgba(255, 255, 255, 0.015);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .presentation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .presentation-card {
+      margin: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .presentation-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-glow);
+      box-shadow: var(--glow-lg);
+    }
+
+    .presentation-media {
+      padding: 10px;
+      background: linear-gradient(135deg, rgba(106, 0, 255, 0.22), rgba(0, 255, 240, 0.18));
+    }
+
+    .presentation-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .presentation-caption {
+      padding: 16px 20px;
+      font-family: var(--ff-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    .presentation-caption i {
+      color: var(--cyan);
+    }
+
+    .presentation-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 38px;
+    }
+
+    .presentation-actions .btn {
+      min-width: 210px;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .presentation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .presentation-actions .btn {
+        min-width: 0;
+        flex: 1 1 100%;
+      }
+    }
+
+    /* ===== RECOGNITION / BEST PROJECT ===== */
+    .recognition-section {
+      position: relative;
+      scroll-margin-top: 90px;
+      overflow: hidden;
+    }
+
+    .recognition-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 30%, rgba(255, 191, 71, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 70%, rgba(0, 255, 240, 0.08) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .recognition-card {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 50px;
+      align-items: center;
+      padding: 54px 60px;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(255, 191, 71, 0.14), transparent 55%),
+        linear-gradient(140deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 70px rgba(255, 191, 71, 0.08);
+      overflow: hidden;
+    }
+
+    .recognition-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.85), transparent);
+    }
+
+    .recognition-card::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 45%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.055), transparent);
+      transform: rotate(18deg);
+      pointer-events: none;
+      animation: recSweep 8s ease-in-out infinite;
+    }
+
+    @keyframes recSweep {
+      0% { left: -60%; opacity: 0; }
+      30% { opacity: 0.9; }
+      60% { opacity: 0; }
+      100% { left: 120%; opacity: 0; }
+    }
+
+    .recognition-emblem {
+      position: relative;
+      width: 100%;
+      max-width: 258px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 191, 71, 0.18);
+      animation: recFloat 6s ease-in-out infinite;
+    }
+
+    .recognition-emblem img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @keyframes recFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .recognition-content .section-label {
+      color: #ffd166;
+    }
+
+    .recognition-content .section-title {
+      margin-bottom: 8px;
+    }
+
+    .recognition-sub {
+      font-family: var(--ff-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffd166;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+
+    .recognition-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .recognition-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .recognition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #ffe9b8;
+      background: rgba(255, 191, 71, 0.08);
+      border: 1px solid rgba(255, 191, 71, 0.28);
+      transition: var(--transition);
+    }
+
+    .recognition-badge i {
+      color: #ffd166;
+    }
+
+    .recognition-badge:hover {
+      background: rgba(255, 191, 71, 0.16);
+      border-color: rgba(255, 209, 102, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .recognition-trophy {
+      position: absolute;
+      top: 18px;
+      right: 28px;
+      font-size: 6.5rem;
+      color: #ffd166;
+      opacity: 0.07;
+      pointer-events: none;
+      transform: rotate(8deg);
+    }
+
+    @media (max-width: 900px) {
+      .recognition-card {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 42px 30px;
+        text-align: center;
+      }
+
+      .recognition-emblem {
+        max-width: 190px;
+      }
+
+      .recognition-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .recognition-badges {
+        justify-content: center;
+      }
+
+      .recognition-trophy {
+        font-size: 5rem;
+        top: 10px;
+        right: 14px;
+      }
+    }
+
+    .recognition-card .recognition-emblem.srinix-emblem {
+      background: #050409;
+      padding: 12px;
+      border-color: rgba(255, 209, 102, 0.45);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 191, 71, 0.14);
+    }
+
+    /* ===== BPUT RECOGNITION VARIANT ===== */
+    .bput-section::before {
+      background:
+        radial-gradient(circle at 15% 30%, rgba(0, 229, 255, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 70%, rgba(106, 0, 255, 0.08) 0%, transparent 45%);
+    }
+
+    .recognition-card.bput-card {
+      border-color: rgba(0, 229, 255, 0.28);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(0, 229, 255, 0.13), transparent 55%),
+        linear-gradient(140deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 70px rgba(0, 229, 255, 0.09);
+    }
+
+    .recognition-card.bput-card::before {
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.85), transparent);
+    }
+
+    .recognition-card.bput-card .recognition-emblem {
+      border-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4), 0 0 40px rgba(0, 229, 255, 0.16);
+    }
+
+    .recognition-card.bput-card .section-label,
+    .recognition-card.bput-card .recognition-sub {
+      color: var(--cyan);
+    }
+
+    .recognition-card.bput-card .recognition-badge {
+      color: #c6fbff;
+      background: rgba(0, 229, 255, 0.08);
+      border-color: rgba(0, 229, 255, 0.28);
+    }
+
+    .recognition-card.bput-card .recognition-badge i {
+      color: var(--cyan);
+    }
+
+    .recognition-card.bput-card .recognition-badge:hover {
+      background: rgba(0, 229, 255, 0.15);
+      border-color: rgba(0, 229, 255, 0.6);
+    }
+
+    .recognition-card.bput-card .recognition-trophy {
+      color: var(--cyan);
+      font-size: 6.8rem;
+    }
+
+    /* ===== DEVELOPER TEAM ===== */
+    .dev-team {
+      position: relative;
+      scroll-margin-top: 90px;
+      background:
+        radial-gradient(ellipse 70% 60% at 15% 20%, rgba(106, 0, 255, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 60% at 85% 80%, rgba(0, 255, 240, 0.08) 0%, transparent 60%),
+        rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--border);
+    }
+
+    .team-showcase {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(106, 0, 255, 0.45), rgba(0, 255, 240, 0.45), rgba(255, 0, 128, 0.35));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 50px rgba(0, 255, 240, 0.12);
+    }
+
+    .team-showcase img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
     /* ===========================================
    RESPONSIVE BREAKPOINTS (FULLY OVERHAULED)
    =========================================== */
@@ -6022,6 +6383,94 @@
         </div>
       </section>
 
+      <!-- ===== GRAND PRESENTATION & PUBLICATION ===== -->
+      <section class="presentation-section" id="presentation"
+        aria-label="Grand presentation and publication of All In One AI Tool">
+        <div class="section-header">
+          <div class="section-label">🎤 Milestone</div>
+          <h2 class="section-title">Grand Presentation &amp; <span class="g">Publication</span></h2>
+          <p class="section-desc">The official unveiling of the All In One AI Tool — presented and published for students everywhere.</p>
+        </div>
+
+        <div class="presentation-grid">
+          <figure class="presentation-card reveal">
+            <div class="presentation-media">
+              <img src="img/1.jpg" alt="Grand presentation of the All In One AI Tool" width="1600" height="900"
+                loading="lazy" decoding="async">
+            </div>
+            <figcaption class="presentation-caption"><i class="fas fa-microphone-lines" aria-hidden="true"></i> Grand Presentation</figcaption>
+          </figure>
+
+          <figure class="presentation-card reveal">
+            <div class="presentation-media">
+              <img src="img/2.jpeg" alt="Publication of the All In One AI Tool" width="1600" height="900"
+                loading="lazy" decoding="async">
+            </div>
+            <figcaption class="presentation-caption"><i class="fas fa-book-open" aria-hidden="true"></i> Publication</figcaption>
+          </figure>
+        </div>
+
+        <div class="presentation-actions reveal">
+          <a class="btn" href="ppt/All-in-One_AI_Tools_%28Group-7%29.pdf" target="_blank" rel="noopener">
+            <i class="fas fa-file-powerpoint" aria-hidden="true"></i> Project PPT
+          </a>
+          <a class="btn btn-outline" href="report/All%20IN%20ONE%20AI%20TOOLS%20%28Group%203%29.pdf" target="_blank"
+            rel="noopener">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i> Project Report
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== RECOGNITION / BEST PROJECT ===== -->
+      <section class="recognition-section" id="recognition"
+        aria-label="Recognition and Best Project of the Year by Srinix College of Engineering">
+        <div class="recognition-card reveal">
+          <div class="recognition-emblem srinix-emblem">
+            <img src="img/srinix.jpg" alt="Srinix College of Engineering logo" width="300" height="200"
+              decoding="async">
+          </div>
+          <div class="recognition-content">
+            <div class="section-label">🏆 Recognition</div>
+            <h2 class="section-title">Best Project of the <span class="g">Year</span></h2>
+            <p class="recognition-sub">Srinix College of Engineering</p>
+            <p class="recognition-desc">The All In One AI Tool has been recognised as the Best Project of the Year at
+              Srinix College of Engineering — a proud milestone celebrating student innovation, practical design, and
+              the real difference this platform makes for learners.</p>
+            <div class="recognition-badges">
+              <span class="recognition-badge"><i class="fas fa-award" aria-hidden="true"></i> Best Project of the Year</span>
+              <span class="recognition-badge"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Srinix College of Engineering</span>
+              <span class="recognition-badge"><i class="fas fa-certificate" aria-hidden="true"></i> Certificate of Excellence</span>
+            </div>
+          </div>
+          <i class="fas fa-trophy recognition-trophy" aria-hidden="true"></i>
+        </div>
+      </section>
+
+      <!-- ===== BPUT RECOGNITION ===== -->
+      <section class="recognition-section bput-section" id="bput"
+        aria-label="Officially recognized by Biju Patnaik University of Technology">
+        <div class="recognition-card bput-card reveal">
+          <div class="recognition-emblem">
+            <img src="img/bput.png" alt="Biju Patnaik University of Technology logo" width="189" height="201"
+              decoding="async">
+          </div>
+          <div class="recognition-content">
+            <div class="section-label">🎓 Official Recognition</div>
+            <h2 class="section-title">Officially Recognized by <span class="g">BPUT</span></h2>
+            <p class="recognition-sub">Biju Patnaik University of Technology</p>
+            <p class="recognition-desc">The All In One AI Tool is officially recognized by Biju Patnaik University of
+              Technology (BPUT) — affirming the project's academic quality, innovation, and value for students across
+              the university.</p>
+            <div class="recognition-badges">
+              <span class="recognition-badge"><i class="fas fa-university" aria-hidden="true"></i> Biju Patnaik University of Technology</span>
+              <span class="recognition-badge"><i class="fas fa-shield-check" aria-hidden="true"></i> Officially Recognized</span>
+              <span class="recognition-badge"><i class="fas fa-lightbulb" aria-hidden="true"></i> Student Innovation</span>
+            </div>
+          </div>
+          <i class="fas fa-university recognition-trophy" aria-hidden="true"></i>
+        </div>
+      </section>
+
       <!-- ===== POMODORO TIMER ===== -->
       <section class="timer-section" id="timer" aria-label="Pomodoro study timer">
         <div class="section-header">
@@ -6323,6 +6772,18 @@
 
 
 
+      <!-- ===== DEVELOPER TEAM ===== -->
+      <section class="dev-team" id="team" aria-label="Meet our developer team">
+        <div class="section-header">
+          <div class="section-label">👨‍💻 Our Team</div>
+          <h2 class="section-title">Meet Our <span class="g">Developer Team</span></h2>
+        </div>
+
+        <div class="team-showcase reveal">
+          <img src="img/team-photo.jpg" alt="Our developer team" width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+      </section>
+
       <!-- ===== FAQ ===== -->
       <section class="faq" id="faq" aria-label="Frequently asked questions">
         <div class="section-header">
@@ -6529,11 +6990,11 @@
           Demo</a><a href="https://student-ai-tools.vercel.app/StudentAITools.apk" download>Mobile App</a><a href="#">API Access</a>
       </div>
       <div class="footer-col">
-        <h5>Company</h5><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a><a href="#customer-care">Customer Care</a>
+        <h5>Company</h5><a href="privacy-policy.html">Privacy Policy</a><a href="terms-conditions.html">Terms &amp; Conditions</a><a href="#recognition">Recognition</a><a href="#bput">BPUT Recognition</a><a href="#team">Our Team</a><a href="#customer-care">Customer Care</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="copyright">© 2026 StudentAI Tools · Built for Students with ❤️ By (Suzen Kumar Mohanty , Pabitra Nayak)
+      <p class="copyright">© 2027-28 StudentAI Tools · Built for Students with ❤️ By (Suzen Kumar Mohanty , Pabitra Nayak)
       </p>
       <div class="social-links" aria-label="Social media links">
         <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
