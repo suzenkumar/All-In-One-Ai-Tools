@@ -271,8 +271,8 @@ Drag the project folder into the Netlify dashboard, or connect the repository an
 
 | Developer | Role |
 | --- | --- |
-| **Suzen Kumar Mohanty** | Co-Founder & Lead Developer |
-| **Pabitra Nayak** | Co-Founder & Developer |
+| **Suzen Kumar Mohanty** | Founder & Lead Developer |
+| **Pabitra Nayak** | Co-Founder,Developer,Marketing Manager |
 
 <p align="center">
   <img src="img/team-photo.jpg" alt="The All In One AI Tools developer team" width="420">
