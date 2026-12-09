@@ -359,12 +359,12 @@
     <div class="page-hero">
       <div class="page-label">🔒 Privacy &amp; Security</div>
       <h1>Privacy <span class="grad">Policy</span></h1>
-      <p>Your academic work and personal data are protected with the highest standards of security. This policy explains what we collect, how we use it, and the rights you have over your information.</p>
+      <p>This page explains what this demo stores, how it is protected in your browser, and the rights you have over your information.</p>
       <div class="last-updated"><i class="fas fa-calendar-alt"></i> Last Updated: August 7, 2026</div>
     </div>
 
     <div class="notice-box">
-      <strong>Short version:</strong> We collect only what's needed to make our free student tools work. Your documents are never sold, never used to train AI models, and are auto-deleted after 30 days. You stay in full control of your data.
+      <strong>Short version:</strong> this repository is a static front-end demo. Accounts and sessions are stored only in your own browser (<code>localStorage</code> / <code>sessionStorage</code>) — not on a server — and you can clear them at any time from your browser settings. Passwords are salted and hashed with PBKDF2-SHA-256 and are never stored as plain text. Do not reuse a real password here.
     </div>
 
     <section class="policy-section">
@@ -375,10 +375,10 @@
 
     <section class="policy-section">
       <h2><i class="fas fa-database"></i> 2. Information We Collect</h2>
-      <p><strong>Account Information</strong> — When you register, we collect your chosen User ID, email address, full name, and a hashed (not plain-text) version of your password.</p>
-      <p><strong>Usage Information</strong> — We collect data about how you interact with our tools, including the tools you use and your study progress (e.g. quiz scores, streaks).</p>
-      <p><strong>Content You Provide</strong> — The text, documents, and notes you input into our tools (essays, math problems, notes, etc.) are processed solely to generate results for you.</p>
-      <p><strong>Technical Information</strong> — We may collect browser type, device information, and basic analytics (via cookies) to improve our services.</p>
+      <p><strong>Account Information</strong> — When you register in the demo, your chosen User ID, email address and full name are saved in your browser. Your password is stored only as a salted <strong>PBKDF2-SHA-256</strong> hash, never as plain text. Optional 2FA secrets and hashed recovery codes are also stored locally.</p>
+      <p><strong>Usage Information</strong> — Study progress such as quiz scores and streaks, when present, is saved in your browser's local storage.</p>
+      <p><strong>Content You Provide</strong> — Text you type into a tool stays in the page/browser; this static demo has no backend to upload it to.</p>
+      <p><strong>Technical Information</strong> — No analytics or tracking scripts are bundled with this demo. Your hosting provider may keep standard access logs.</p>
     </section>
 
     <section class="policy-section">
@@ -395,25 +395,26 @@
 
     <section class="policy-section">
       <h2><i class="fas fa-lock"></i> 4. Data Storage &amp; Security</h2>
-      <p>We use industry-standard security measures to protect your information:</p>
+      <p>Because this is a static front-end, protection happens in your browser:</p>
       <ul>
-        <li><strong>AES-256 encryption</strong> for all stored data.</li>
-        <li><strong>HTTPS</strong> encryption in transit on every page.</li>
-        <li><strong>Zero-knowledge architecture</strong> — your academic documents are never used to train AI models.</li>
-        <li><strong>GDPR-compliant</strong> data handling practices.</li>
+        <li><strong>PBKDF2-SHA-256</strong> password hashing with a random per-account salt and 210,000 iterations via the Web Crypto API.</li>
+        <li><strong>Expiring sessions</strong> — a random 256-bit token with an 8-hour lifetime, or 7 days with “Remember me”.</li>
+        <li><strong>Rate limiting and lockout</strong> for failed sign-ins, plus optional TOTP two-factor authentication.</li>
+        <li><strong>Breach check</strong> on registration using the Have I Been Pwned k-anonymity API (only a short hash prefix is sent).</li>
+        <li><strong>No plain-text passwords</strong> and user-entered names/chat are HTML-escaped before display.</li>
       </ul>
-      <p>Your content is automatically deleted after <strong>30 days</strong> unless you choose to save it.</p>
+      <p>These browser-side measures are a best-effort demo, not a substitute for server security. A production deployment should add HTTPS/HSTS, a Content-Security-Policy, server-side Argon2id or bcrypt hashing, secure <code>HttpOnly</code> cookies, CSRF protection and a real database with parameterised queries. See the Security section of the README.</p>
     </section>
 
     <section class="policy-section">
       <h2><i class="fas fa-cookie-bite"></i> 5. Cookies &amp; Local Storage</h2>
       <p>We use local storage in your browser to remember your login session, study progress, and preferences. These are stored on <strong>your device</strong>, not on our servers.</p>
-      <p>We may use basic cookies for analytics to understand how students use our tools and to improve performance. You can disable cookies in your browser settings, though some features may not work as intended.</p>
+      <p>This demo does not load advertising or third-party analytics cookies. Your browser or hosting provider may still record standard technical logs. You can clear local storage at any time from your browser settings, which removes the demo account and progress stored there.</p>
     </section>
 
     <section class="policy-section">
       <h2><i class="fas fa-handshake"></i> 6. Third-Party Services</h2>
-      <p>Our tools may link to or integrate with third-party services (such as the AI models that power our generators). These services process the content you submit only to generate results and are bound by their own privacy policies.</p>
+      <p>Some tool cards link out to third-party websites (for example the PDF tools hosted by iLovePDF). Once you follow such a link, that site's own privacy policy applies. This demo does not send your stored account data to those sites.</p>
       <p>We are not responsible for the content or privacy practices of external websites you visit through links on our platform.</p>
     </section>
 
@@ -432,7 +433,7 @@
         <li><strong>Restriction</strong> — Limit how we process your data.</li>
         <li><strong>Portability</strong> — Receive your data in a machine-readable format.</li>
       </ul>
-      <p>To exercise any of these rights, contact us at <a href="mailto:groupprojectdrive0@gmail.com">groupprojectdrive0@gmail.com</a>.</p>
+      <p>Because the demo stores your account only in your browser, you can exercise most of these rights directly by clearing local storage or deleting your account data. For anything else, contact us at <a href="mailto:groupprojectdrive0@gmail.com">groupprojectdrive0@gmail.com</a>.</p>
     </section>
 
     <section class="policy-section">
@@ -448,7 +449,7 @@
         <li>Via our <a href="index.html#customer-care">Customer Care</a> section</li>
         <li>Or use the live chat assistant on our website</li>
       </ul>
-      <p>We respond to all privacy requests within 30 minutes.</p>
+      <p>We aim to respond to privacy requests within a reasonable time.</p>
     </section>
   </main>
 
