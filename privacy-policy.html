@@ -364,7 +364,7 @@
     </div>
 
     <div class="notice-box">
-      <strong>Short version:</strong> this repository is a static front-end demo. Accounts and sessions are stored only in your own browser (<code>localStorage</code> / <code>sessionStorage</code>) — not on a server — and you can clear them at any time from your browser settings. Passwords are salted and hashed with PBKDF2-SHA-256 and are never stored as plain text. Do not reuse a real password here.
+      <strong>Short version:</strong> this repository is a static front-end. By default accounts and sessions are stored only in your own browser (<code>localStorage</code> / <code>sessionStorage</code>) and you can clear them at any time from your browser settings. Passwords are salted and hashed with PBKDF2-SHA-256 and are never stored as plain text. If the optional <strong>Firebase cloud sign-in</strong> is configured, your account email, name and User ID are stored in Google Firebase (Firestore) and Google handles sign-in, so the same account works on other devices. Do not reuse a real password here.
     </div>
 
     <section class="policy-section">
@@ -375,10 +375,11 @@
 
     <section class="policy-section">
       <h2><i class="fas fa-database"></i> 2. Information We Collect</h2>
-      <p><strong>Account Information</strong> — When you register in the demo, your chosen User ID, email address and full name are saved in your browser. Your password is stored only as a salted <strong>PBKDF2-SHA-256</strong> hash, never as plain text. Optional 2FA secrets and hashed recovery codes are also stored locally.</p>
+      <p><strong>Account Information</strong> — Without cloud sign-in, your chosen User ID, email address and full name are saved in your browser. Your password is stored only as a salted <strong>PBKDF2-SHA-256</strong> hash, never as plain text. Optional 2FA secrets and hashed recovery codes are also stored locally.</p>
+      <p><strong>Cloud accounts (optional)</strong> — If the site owner configures the free Firebase integration, email/password credentials are handled by <strong>Firebase Authentication</strong> and your User ID, email, name and sign-in provider are stored in <strong>Google Cloud Firestore</strong>. Google also processes the sign-in when you use the Google button. Firestore rules restrict each profile so only its owner can read or write it. If the owner does not configure Firebase, nothing is uploaded.</p>
       <p><strong>Usage Information</strong> — Study progress such as quiz scores and streaks, when present, is saved in your browser's local storage.</p>
       <p><strong>Content You Provide</strong> — Text you type into a tool stays in the page/browser; this static demo has no backend to upload it to.</p>
-      <p><strong>Technical Information</strong> — No analytics or tracking scripts are bundled with this demo. Your hosting provider may keep standard access logs.</p>
+      <p><strong>Technical Information</strong> — No analytics or tracking scripts are bundled with this demo. Your hosting provider may keep standard access logs, and Firebase may keep authentication logs when cloud sign-in is enabled.</p>
     </section>
 
     <section class="policy-section">
@@ -395,26 +396,28 @@
 
     <section class="policy-section">
       <h2><i class="fas fa-lock"></i> 4. Data Storage &amp; Security</h2>
-      <p>Because this is a static front-end, protection happens in your browser:</p>
+      <p>Protection depends on which mode the site is running in:</p>
       <ul>
-        <li><strong>PBKDF2-SHA-256</strong> password hashing with a random per-account salt and 210,000 iterations via the Web Crypto API.</li>
-        <li><strong>Expiring sessions</strong> — a random 256-bit token with an 8-hour lifetime, or 7 days with “Remember me”.</li>
-        <li><strong>Rate limiting and lockout</strong> for failed sign-ins, plus optional TOTP two-factor authentication.</li>
+        <li><strong>Local mode (default):</strong> <strong>PBKDF2-SHA-256</strong> password hashing with a random per-account salt and 210,000 iterations via the Web Crypto API.</li>
+        <li><strong>Cloud mode (optional):</strong> email/password and Google sign-in are handled by Firebase Authentication, and profiles are protected by per-user Firestore security rules.</li>
+        <li><strong>Expiring sessions</strong> — a random 256-bit token with an 8-hour lifetime, or 7 days with “Remember me”. Firebase persistence is used in cloud mode.</li>
+        <li><strong>Rate limiting and lockout</strong> for failed sign-ins, plus optional TOTP two-factor authentication (local mode).</li>
         <li><strong>Breach check</strong> on registration using the Have I Been Pwned k-anonymity API (only a short hash prefix is sent).</li>
         <li><strong>No plain-text passwords</strong> and user-entered names/chat are HTML-escaped before display.</li>
       </ul>
-      <p>These browser-side measures are a best-effort demo, not a substitute for server security. A production deployment should add HTTPS/HSTS, a Content-Security-Policy, server-side Argon2id or bcrypt hashing, secure <code>HttpOnly</code> cookies, CSRF protection and a real database with parameterised queries. See the Security section of the README.</p>
+      <p>These browser-side measures are a best-effort demo, not a substitute for server security. A production deployment should add HTTPS/HSTS, a Content-Security-Policy, secure <code>HttpOnly</code> cookies, CSRF protection and a real database with parameterised queries. See the Security section of the README.</p>
     </section>
 
     <section class="policy-section">
       <h2><i class="fas fa-cookie-bite"></i> 5. Cookies &amp; Local Storage</h2>
-      <p>We use local storage in your browser to remember your login session, study progress, and preferences. These are stored on <strong>your device</strong>, not on our servers.</p>
-      <p>This demo does not load advertising or third-party analytics cookies. Your browser or hosting provider may still record standard technical logs. You can clear local storage at any time from your browser settings, which removes the demo account and progress stored there.</p>
+      <p>We use local storage in your browser to remember your login session, study progress, and preferences. Without cloud sign-in, these are stored on <strong>your device</strong>, not on our servers. With the optional Firebase integration, your account profile (User ID, email, name, provider) and authentication session are also stored by Google Firebase so that you can sign in on other devices.</p>
+      <p>This demo does not load advertising or third-party analytics cookies. Your browser or hosting provider may still record standard technical logs. You can clear local storage at any time from your browser settings, which removes the locally stored demo account and progress. Clearing browser data does not delete a cloud account; use sign-out and the account deletion options in your Google or Firebase account for that.</p>
     </section>
 
     <section class="policy-section">
       <h2><i class="fas fa-handshake"></i> 6. Third-Party Services</h2>
       <p>Some tool cards link out to third-party websites (for example the PDF tools hosted by iLovePDF). Once you follow such a link, that site's own privacy policy applies. This demo does not send your stored account data to those sites.</p>
+      <p>If the site owner enables cloud sign-in, account authentication and cloud storage are provided by <strong>Google Firebase</strong> (Firebase Authentication and Cloud Firestore), and the Google sign-in button involves that provider. Their privacy policies apply to that processing. Without that configuration, none of these services receive your account data.</p>
       <p>We are not responsible for the content or privacy practices of external websites you visit through links on our platform.</p>
     </section>
 
@@ -433,7 +436,7 @@
         <li><strong>Restriction</strong> — Limit how we process your data.</li>
         <li><strong>Portability</strong> — Receive your data in a machine-readable format.</li>
       </ul>
-      <p>Because the demo stores your account only in your browser, you can exercise most of these rights directly by clearing local storage or deleting your account data. For anything else, contact us at <a href="mailto:groupprojectdrive0@gmail.com">groupprojectdrive0@gmail.com</a>.</p>
+      <p>Because the demo normally stores your account in your browser, you can exercise most of these rights directly by clearing local storage or deleting your account data. If cloud sign-in is enabled, contact us to request deletion of your Firebase account and its Firestore profile. For anything else, contact us at <a href="mailto:groupprojectdrive0@gmail.com">groupprojectdrive0@gmail.com</a>.</p>
     </section>
 
     <section class="policy-section">

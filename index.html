@@ -115,7 +115,7 @@
       "name": "Is my data private and secure?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "This demo keeps accounts in your own browser, not on a server. Passwords are salted and hashed with PBKDF2-SHA-256 and are never stored as plain text, sessions expire, and sign-in attempts are rate limited. Because it is a static front-end, a production service should move authentication to a backend with HTTPS, Argon2id or bcrypt hashing and secure cookies. See the Privacy Policy and the Security section of the README for details."
+        "text": "By default this demo keeps accounts in your own browser. Passwords are salted and hashed with PBKDF2-SHA-256 and never stored as plain text, sessions expire, and sign-in attempts are rate limited. Optional Google sign-in can be enabled with a free Firebase project, which stores profiles online so the same account works across devices. See the Privacy Policy and the Security section of the README for details."
       }
     },
     {
@@ -5492,20 +5492,74 @@
       letter-spacing: 1px;
     }
 
-    .auth-security-note {
+    .auth-divider {
       display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      margin-top: 12px;
-      font-size: 0.67rem;
-      line-height: 1.5;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 14px;
       color: var(--text-muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.2px;
     }
-
-    .auth-security-note i {
-      margin-top: 2px;
-      color: #00e08a;
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
     }
+    .auth-socials {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .auth-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .auth-social-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(0,255,240,0.35);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .auth-social-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .auth-social-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .auth-config-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 183, 3, 0.08);
+      border: 1px solid rgba(255, 183, 3, 0.22);
+      color: #ffe7a3;
+      font-size: 0.74rem;
+      line-height: 1.6;
+    }
+    .auth-config-box code { color: #fff; }
+    .auth-config-box[hidden] { display: none !important; }
 
     .auth-insecure {
       display: flex;
@@ -5866,11 +5920,19 @@
             </div>
           </div>
           <button type="submit" class="auth-submit" id="loginSubmit">Sign In <i class="fas fa-arrow-right"></i></button>
+
+          <div class="auth-divider"><span>or continue with</span></div>
+          <div class="auth-socials">
+            <button type="button" class="auth-social-btn auth-google" id="googleLoginBtn" onclick="handleGoogleSignIn()">
+              <svg class="auth-social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC5E" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              <span>Google</span>
+            </button>
+          </div>
+
           <div class="auth-insecure" id="insecureWarning" hidden>
             <i class="fas fa-triangle-exclamation"></i>
             <span>This page is not using HTTPS. Do not enter a real password on an untrusted network.</span>
           </div>
-          <p class="auth-security-note"><i class="fas fa-shield-halved"></i> Passwords are salted and hashed on this device with PBKDF2-SHA-256 — never stored as plain text.</p>
         </form>
 
         <!-- REGISTER FORM -->
@@ -5930,7 +5992,7 @@
               <button type="button" class="toggle-pass" onclick="togglePassword('regPassConfirm', this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
             </div>
           </div>
-          <div class="auth-inline-row">
+          <div class="auth-inline-row" id="reg2FARow">
             <label class="auth-check">
               <input type="checkbox" id="reg2FA">
               <span>Add 2FA (authenticator app)</span>
@@ -5957,8 +6019,21 @@
             </div>
           </div>
           <button type="submit" class="auth-submit" id="regSubmit">Create Account <i class="fas fa-rocket"></i></button>
-          <p class="auth-security-note"><i class="fas fa-shield-halved"></i> Passwords are salted and hashed with PBKDF2-SHA-256 before storage. Use a unique passphrase and never reuse passwords.</p>
+
+          <div class="auth-divider"><span>or sign up with</span></div>
+          <div class="auth-socials">
+            <button type="button" class="auth-social-btn auth-google" onclick="handleGoogleSignIn()">
+              <svg class="auth-social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC5E" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+              <span>Google</span>
+            </button>
+          </div>
         </form>
+        </div>
+
+        <div class="auth-config-box" id="authCloudSetup" hidden>
+          <strong>Cloud sign-in is not configured yet.</strong>
+          Add your free Firebase web-app keys to <code>firebase-config.js</code> and enable the Google provider.
+          Until then, email + password works locally on this device only. See <code>README.md → Cloud sign-in</code>.
         </div>
 
         <div class="auth-demo-note">
@@ -6820,6 +6895,19 @@
             </div>
           </article>
 
+          <article class="tool-card reveal upcoming-card" onclick="showStayTuned('AI Interview Pro – All-in-One Interview Prep Platform')">
+            <div class="upcoming-card-shine"></div>
+            <span class="tool-badge upcoming-badge">In Development</span>
+            <div class="tool-icon upcoming-icon-box" style="background:linear-gradient(135deg,#4f46e5,#06b6d4)"><i class="fas fa-user-astronaut"></i></div>
+            <h3>AI Interview Pro</h3>
+            <p>All-in-one AI interview prep: mock interviews, resume screening/ATS scoring, job matching, coding rounds, 30-min AI face-to-face interviewer, question bank, and personalized learning plans.</p>
+            <div class="tool-tags"><span class="tool-tag">Mock Interview</span><span class="tool-tag">ATS</span><span class="tool-tag">Coding</span></div>
+            <div class="tool-footer">
+              <div class="tool-rating"><i class="fas fa-clock"></i><span>Coming Soon</span></div>
+              <button class="tool-use-btn upcoming-btn"><i class="fas fa-bell"></i> Stay Tuned</button>
+            </div>
+          </article>
+
         </div>
       </div>
 
@@ -6856,8 +6944,8 @@
           <div class="feature-card reveal">
             <div class="feature-icon">🔒</div>
             <h3>Your Work Stays Yours</h3>
-            <p>This demo stores accounts locally in your browser — there is no remote account database. Passwords are salted and hashed with PBKDF2-SHA-256, sessions expire, failed logins are rate limited and optional authenticator-app 2FA is supported. Before using this for real data, move authentication to a backend with HTTPS, Argon2id or bcrypt hashing and secure cookies.</p>
-            <div class="tool-tags" style="margin-top:10px;"><span class="tool-tag">PBKDF2-SHA-256</span><span class="tool-tag">Local-Only</span><span class="tool-tag">Optional 2FA</span></div>
+            <p>Out of the box, accounts stay in your browser. Passwords are salted and hashed with PBKDF2-SHA-256, sessions expire, failed logins are rate limited and optional authenticator-app 2FA is supported. Add a free Firebase config and accounts move to the cloud with Google sign-in, so you can log in from any device. Before using this for sensitive data, also enable HTTPS and review the Firestore security rules.</p>
+            <div class="tool-tags" style="margin-top:10px;"><span class="tool-tag">PBKDF2-SHA-256</span><span class="tool-tag">Local or Firebase</span><span class="tool-tag">Optional 2FA</span></div>
           </div>
 
           <div class="feature-card reveal">
@@ -7414,11 +7502,11 @@
           <div class="faq-item reveal">
             <div class="faq-q"><span>Is my data private and secure?</span><i class="fas fa-chevron-down"></i></div>
             <div class="faq-a">
-              <p>This demo stores accounts locally in your browser — there is no account database on a server.
-                Passwords are salted and hashed with PBKDF2-SHA-256 (never stored as plain text), sessions expire,
-                login attempts are rate limited and optional authenticator-app 2FA is available. For a production
-                service, move authentication to a backend with HTTPS, Argon2id/bcrypt hashing and secure cookies.
-                See the <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+              <p>By default this demo stores accounts locally in your browser. Passwords are salted and hashed with
+                PBKDF2-SHA-256 (never stored as plain text), sessions expire, login attempts are rate limited and
+                optional authenticator-app 2FA is available. If you add the free Firebase config, accounts are stored
+                in Firestore with Google sign-in, so the same account works on other devices. See the
+                <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
             </div>
           </div>
           <div class="faq-item reveal">
@@ -7659,6 +7747,7 @@
   <button class="back-to-top" id="backTop" onclick="scrollToTop()" aria-label="Back to top"><i
       class="fas fa-chevron-up"></i></button>
 
+  <script src="firebase-config.js"></script>
   <script>
     /* ============ AUTH SYSTEM ============ */
     /*
@@ -8529,8 +8618,39 @@
         showAuthError('Human check failed. Please solve the new challenge.');
         return;
       }
-      if (document.getElementById('reg2FA').checked && !hasWebCrypto) {
+      if (!CLOUD.configured && document.getElementById('reg2FA').checked && !hasWebCrypto) {
         showAuthError('2FA needs a secure browser context (HTTPS or localhost). Disable 2FA to continue.');
+        return;
+      }
+
+      if (CLOUD.configured) {
+        const cloudButton = document.getElementById('regSubmit');
+        setButtonBusy(cloudButton, true, 'Checking password...');
+        let cloudBreach = { checked: false, breached: false };
+        try {
+          cloudBreach = await checkBreachedPassword(pass);
+        } catch (err) {
+          cloudBreach = { checked: false, breached: false };
+        }
+        if (cloudBreach.checked && cloudBreach.breached) {
+          setButtonBusy(cloudButton, false);
+          restoreRegisterButton();
+          showAuthError('This password has appeared in a data breach. Please choose a different one.');
+          return;
+        }
+        setButtonBusy(cloudButton, true, 'Creating account...');
+        try {
+          const profile = await cloudRegisterWithPassword({ userId: userId, email: email, name: name, pass: pass });
+          setButtonBusy(cloudButton, false);
+          restoreRegisterButton();
+          await completeRegistration(profile);
+        } catch (err) {
+          setButtonBusy(cloudButton, false);
+          restoreRegisterButton();
+          showAuthError(err && err.message === 'username-taken'
+            ? 'This User ID is already taken. Please choose another.'
+            : cloudErrorMessage(err, 'register'));
+        }
         return;
       }
 
@@ -8686,7 +8806,7 @@
       const remember = document.getElementById('loginRemember').checked;
 
       if (!identifier || !pass) {
-        showAuthError('Enter your User ID/email and password.');
+        showAuthError(CLOUD.configured ? 'Enter your email and password.' : 'Enter your User ID/email and password.');
         return;
       }
 
@@ -8731,6 +8851,32 @@
         }, null);
         if (worstAttempts && worstAttempts.count >= 2) {
           await sleep(Math.min(2000, 300 * Math.pow(2, worstAttempts.count - 2)));
+        }
+
+        if (CLOUD.configured) {
+          if (identifier.indexOf('@') === -1) {
+            showAuthError('Cloud accounts sign in with the email address you registered with. Enter that email above.');
+            return;
+          }
+          try {
+            const cloudProfile = await cloudSignInWithPassword(identifier, pass, remember);
+            lockKeys.forEach(function (key) { resetFailures(key); });
+            showCaptcha('login', false);
+            completeLogin(cloudProfile, remember);
+          } catch (err) {
+            let result = { count: 0, lockMs: 0 };
+            lockKeys.forEach(function (key) {
+              const failure = recordFailure(key);
+              if (failure.count > result.count) result = failure;
+            });
+            if (result.count >= 2) showCaptcha('login', true);
+            if (result.count >= MAX_LOGIN_ATTEMPTS) {
+              showAuthError('Invalid credentials. Login locked for ' + Math.ceil(result.lockMs / 1000) + ' seconds.');
+            } else {
+              showAuthError(cloudErrorMessage(err, 'login'));
+            }
+          }
+          return;
         }
 
         const valid = user ? await verifyPassword(pass, user) : false;
@@ -8790,6 +8936,331 @@
       }
     }
 
+    /* ============================================================
+       Cloud accounts — Firebase Auth + Firestore (optional)
+       ------------------------------------------------------------
+       Enabled only when firebase-config.js contains a real web-app
+       config. Google sign-in and email/password then go through
+       Firebase, and profiles live in Firestore so they work on every
+       device. Without a config, the original local PBKDF2 accounts keep
+       working exactly as before.
+       ============================================================ */
+    const CLOUD = {
+      config: window.FIREBASE_CONFIG || null,
+      configured: false,
+      enabled: false,
+      initPromise: null,
+      auth: null,
+      db: null,
+      suppressAuthState: false,
+      rememberKey: 'saitools_cloud_remember',
+      pendingProviderKey: 'saitools_cloud_provider'
+    };
+
+    (function detectCloudConfig() {
+      const cfg = CLOUD.config || {};
+      CLOUD.configured = !!(cfg.apiKey && cfg.authDomain && cfg.projectId && cfg.appId);
+    })();
+
+    function loadExternalScript(src) {
+      return new Promise(function (resolve, reject) {
+        const existing = document.querySelector('script[data-cloud-sdk="' + src + '"]');
+        if (existing) {
+          if (existing.dataset.loaded === '1') { resolve(); return; }
+          existing.addEventListener('load', resolve);
+          existing.addEventListener('error', reject);
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.dataset.cloudSdk = src;
+        script.crossOrigin = 'anonymous';
+        script.onload = function () {
+          script.dataset.loaded = '1';
+          resolve();
+        };
+        script.onerror = function () { reject(new Error('Could not load ' + src)); };
+        document.head.appendChild(script);
+      });
+    }
+
+    async function initCloudAuth() {
+      if (!CLOUD.configured) throw new Error('cloud-not-configured');
+      if (CLOUD.enabled) return;
+      if (CLOUD.initPromise) return CLOUD.initPromise;
+
+      CLOUD.initPromise = (async function () {
+        const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+        await loadExternalScript(base + 'firebase-app-compat.js');
+        await loadExternalScript(base + 'firebase-auth-compat.js');
+        await loadExternalScript(base + 'firebase-firestore-compat.js');
+        if (!window.firebase) throw new Error('firebase-unavailable');
+        if (!window.firebase.apps.length) window.firebase.initializeApp(CLOUD.config);
+        CLOUD.auth = window.firebase.auth();
+        CLOUD.db = window.firebase.firestore();
+        CLOUD.enabled = true;
+
+        CLOUD.auth.onAuthStateChanged(async function (fbUser) {
+          if (!fbUser || CLOUD.suppressAuthState) return;
+          try {
+            const pendingProvider = localStorage.getItem(CLOUD.pendingProviderKey) || 'password';
+            const profile = await ensureCloudProfile(fbUser, pendingProvider);
+            try { localStorage.removeItem(CLOUD.pendingProviderKey); } catch (e) { /* ignore */ }
+            if (profile && !getCurrentUser()) {
+              const remember = localStorage.getItem(CLOUD.rememberKey) === '1';
+              setCurrentUser(profile, remember);
+              showMainApp(profile);
+            }
+          } catch (err) {
+            /* Keep the local page usable if Firestore is unreachable. */
+          }
+        });
+
+        try { await CLOUD.auth.getRedirectResult(); } catch (err) { /* ignored */ }
+      })();
+
+      try {
+        await CLOUD.initPromise;
+      } catch (err) {
+        CLOUD.initPromise = null;
+        throw err;
+      }
+    }
+
+    async function ensureCloudProfile(fbUser, provider) {
+      const ref = CLOUD.db.collection('users').doc(fbUser.uid);
+      const snap = await ref.get();
+      if (snap.exists) return snap.data();
+      const base = String(fbUser.email || fbUser.displayName || 'student').split('@')[0];
+      return createCloudProfile(fbUser, base, provider || 'password');
+    }
+
+    async function createCloudProfile(fbUser, base, provider) {
+      const cleanBase = String(base || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 16) || 'student';
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const suffix = attempt === 0 ? '' : String(attempt + 1);
+        let candidate = (cleanBase + suffix).slice(0, 20);
+        if (candidate.length < 3) candidate = ('user' + candidate).slice(0, 20);
+        const unameRef = CLOUD.db.collection('usernames').doc(candidate);
+        const unameSnap = await unameRef.get();
+        if (unameSnap.exists) continue;
+        const profile = {
+          userId: candidate,
+          email: String(fbUser.email || '').toLowerCase(),
+          name: String(fbUser.displayName || cleanBase).slice(0, 60),
+          provider: provider || 'password',
+          createdAt: new Date().toISOString()
+        };
+        try {
+          await CLOUD.db.runTransaction(async function (tx) {
+            const check = await tx.get(unameRef);
+            if (check.exists) throw new Error('username-taken');
+            tx.set(unameRef, { uid: fbUser.uid });
+            tx.set(CLOUD.db.collection('users').doc(fbUser.uid), profile);
+          });
+          return profile;
+        } catch (err) {
+          if (err && err.message === 'username-taken') continue;
+          throw err;
+        }
+      }
+      throw new Error('No free User ID could be generated.');
+    }
+
+    function cloudErrorMessage(err, context) {
+      const code = (err && err.code) || '';
+      const messages = {
+        'auth/email-already-in-use': 'An account with this email already exists. Try signing in instead.',
+        'auth/invalid-email': 'Please enter a valid email address.',
+        'auth/weak-password': 'That password is too weak. Use at least 12 characters.',
+        'auth/user-not-found': 'Invalid email or password.',
+        'auth/wrong-password': 'Invalid email or password.',
+        'auth/invalid-credential': 'Invalid email or password.',
+        'auth/invalid-login-credentials': 'Invalid email or password.',
+        'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.',
+        'auth/popup-blocked': 'Your browser blocked the sign-in popup. Allow pop-ups for this site and try again.',
+        'auth/popup-closed-by-user': 'Sign-in was cancelled.',
+        'auth/cancelled-popup-request': 'Sign-in was cancelled.',
+        'auth/operation-not-allowed': 'This sign-in provider is not enabled in Firebase yet.',
+        'auth/configuration-not-found': 'Firebase Authentication is not set up yet. In the Firebase console, open Authentication and click Get started, then enable Google and Email/Password.',
+        'auth/unauthorized-domain': 'This website is not authorised in Firebase. Add it under Authentication → Settings → Authorized domains.',
+        'auth/account-exists-with-different-credential': 'An account already exists with this email using another sign-in method. Use that method first.',
+        'auth/network-request-failed': 'Network error. Check your connection and try again.',
+        'auth/requires-recent-login': 'Please sign in again to continue.',
+        'permission-denied': 'Cloud database access was denied. Check the Firestore security rules from README.md.',
+        'failed-precondition': 'The cloud database is not ready. Create Firestore in the Firebase console and publish the rules from README.md.',
+        'not-found': 'The cloud database was not found. Create Firestore in the Firebase console and publish the rules from README.md.',
+        'unavailable': 'The cloud database is unavailable right now. Check your connection and try again.'
+      };
+      if (messages[code]) return messages[code];
+      const raw = String((err && err.code) || '') + ' ' + String((err && err.message) || '');
+      if (raw.indexOf('CONFIGURATION_NOT_FOUND') > -1) {
+        return 'Firebase Authentication is not set up yet. In the Firebase console, open Authentication and click Get started, then enable Google and Email/Password.';
+      }
+      if (raw.indexOf('PERMISSION_DENIED') > -1) {
+        return 'Cloud database access was denied. Check the Firestore security rules from README.md.';
+      }
+      if (raw.indexOf('NOT_FOUND') > -1) {
+        return 'The cloud database was not found. Create Firestore in the Firebase console and publish the rules from README.md.';
+      }
+      if (err && err.message === 'cloud-not-configured') {
+        return 'Cloud sign-in is not configured yet. Add your free Firebase keys to firebase-config.js (see README.md).';
+      }
+      if (context === 'register') return 'Could not create your account right now. Please try again.';
+      if (context === 'social') return 'Could not complete sign-in. Please try again.';
+      if (context === 'login') return 'Invalid email or password.';
+      return 'Invalid User ID or password.';
+    }
+
+    async function cloudSignInWithPassword(identifier, pass, remember) {
+      await initCloudAuth();
+      const value = String(identifier || '').trim().toLowerCase();
+      // Cross-device accounts are resolved by email. User IDs are for display
+      // and local mode, because Firestore rules must not expose profile emails.
+      const email = value.indexOf('@') > -1 ? value : null;
+      if (!email) {
+        const error = new Error('Invalid credentials');
+        error.code = 'auth/invalid-credential';
+        throw error;
+      }
+      const persistence = remember
+        ? window.firebase.auth.Auth.Persistence.LOCAL
+        : window.firebase.auth.Auth.Persistence.SESSION;
+      await CLOUD.auth.setPersistence(persistence);
+      CLOUD.suppressAuthState = true;
+      try {
+        const cred = await CLOUD.auth.signInWithEmailAndPassword(email, pass);
+        const profile = await ensureCloudProfile(cred.user);
+        localStorage.setItem(CLOUD.rememberKey, remember ? '1' : '0');
+        return profile;
+      } finally {
+        CLOUD.suppressAuthState = false;
+      }
+    }
+
+    async function cloudRegisterWithPassword(data) {
+      await initCloudAuth();
+      const userIdLower = data.userId.toLowerCase();
+      const unameRef = CLOUD.db.collection('usernames').doc(userIdLower);
+
+      CLOUD.suppressAuthState = true;
+      let fbUser = null;
+      try {
+        const cred = await CLOUD.auth.createUserWithEmailAndPassword(data.email, data.pass);
+        fbUser = cred.user;
+        try { await fbUser.updateProfile({ displayName: data.name }); } catch (e) { /* proof of concept */ }
+        const profile = {
+          userId: data.userId,
+          email: data.email,
+          name: data.name,
+          provider: 'password',
+          createdAt: new Date().toISOString()
+        };
+        await CLOUD.db.runTransaction(async function (tx) {
+          const check = await tx.get(unameRef);
+          if (check.exists) throw new Error('username-taken');
+          tx.set(unameRef, { uid: fbUser.uid });
+          tx.set(CLOUD.db.collection('users').doc(fbUser.uid), profile);
+        });
+        localStorage.setItem(CLOUD.rememberKey, '0');
+        return profile;
+      } catch (err) {
+        if (fbUser && err && err.message === 'username-taken') {
+          try { await fbUser.delete(); } catch (e) { /* account can be cleaned up manually */ }
+        }
+        throw err;
+      } finally {
+        CLOUD.suppressAuthState = false;
+      }
+    }
+
+    async function cloudProviderSignIn() {
+      await initCloudAuth();
+      const provider = new window.firebase.auth.GoogleAuthProvider();
+      provider.addScope('email');
+      provider.addScope('profile');
+      provider.setCustomParameters({ prompt: 'select_account' });
+
+      CLOUD.suppressAuthState = true;
+      try {
+        const result = await CLOUD.auth.signInWithPopup(provider);
+        const profile = await ensureCloudProfile(result.user, 'google');
+        try { localStorage.removeItem(CLOUD.pendingProviderKey); } catch (e) { /* ignore */ }
+        localStorage.setItem(CLOUD.rememberKey, '1');
+        return profile;
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          localStorage.setItem(CLOUD.pendingProviderKey, 'google');
+          await CLOUD.auth.signInWithRedirect(provider);
+          return null;
+        }
+        throw err;
+      } finally {
+        CLOUD.suppressAuthState = false;
+      }
+    }
+
+    function cloudSignOut() {
+      try { localStorage.removeItem(CLOUD.rememberKey); } catch (e) { /* ignore */ }
+      if (CLOUD.enabled && CLOUD.auth) {
+        CLOUD.auth.signOut().catch(function () { /* ignore */ });
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      clearAuthMessages();
+      if (!CLOUD.configured) {
+        const setup = document.getElementById('authCloudSetup');
+        if (setup) setup.hidden = false;
+        showAuthError('Cloud sign-in is not set up yet. Add your free Firebase config to firebase-config.js — see README.md.');
+        return;
+      }
+      const buttons = document.querySelectorAll('.auth-social-btn');
+      buttons.forEach(function (button) { button.disabled = true; });
+      try {
+        const profile = await cloudProviderSignIn();
+        if (!profile) return; // redirecting to the provider
+        setCurrentUser(profile, true);
+        showAuthSuccess('Signed in with Google.');
+        setTimeout(function () { showMainApp(profile); }, 500);
+      } catch (err) {
+        showAuthError(cloudErrorMessage(err, 'social'));
+      } finally {
+        buttons.forEach(function (button) { button.disabled = false; });
+      }
+    }
+
+    function updateCloudAuthUI() {
+      const setup = document.getElementById('authCloudSetup');
+      const row = document.getElementById('reg2FARow');
+      const label = document.querySelector('label[for="loginUser"]');
+      const input = document.getElementById('loginUser');
+      if (CLOUD.configured) {
+        if (setup) setup.hidden = true;
+        if (row) row.hidden = true;
+        if (label) label.textContent = 'Email address';
+        if (input) input.placeholder = 'you@student.edu';
+      } else {
+        if (row) row.hidden = false;
+        if (label) label.textContent = 'User ID or Email';
+        if (input) input.placeholder = 'Enter your User ID or email';
+      }
+    }
+
+    function initCloudAuthOnLoad() {
+      updateCloudAuthUI();
+      if (!CLOUD.configured) return;
+      initCloudAuth().catch(function () {
+        const setup = document.getElementById('authCloudSetup');
+        if (setup) {
+          setup.hidden = false;
+          setup.innerHTML = '<strong>Cloud sign-in could not start.</strong> Check your Firebase keys and network connection. ' +
+            'Email + password still works locally on this device.';
+        }
+      });
+    }
+
     /* ---------- Security wiring ---------- */
     function initPasswordGuards() {
       document.querySelectorAll('.js-no-copy').forEach(function (input) {
@@ -8823,6 +9294,7 @@
     function initAuthSecurity() {
       // Old versions stored the signed-in user with no token or expiry.
       storageRemove(localStorage, AUTH_LEGACY_USER_KEY);
+      initCloudAuthOnLoad();
       checkTransportSecurity();
       initPasswordGuards();
       bindCapsLock('loginPass', 'loginCaps');
@@ -8851,6 +9323,7 @@
 
     function handleLogout() {
       clearCurrentUser();
+      cloudSignOut();
       pendingToolUrl = null;
       document.getElementById('userMenu').style.display = 'none';
       document.getElementById('navCta').style.display = '';
@@ -9403,6 +9876,7 @@
       { emoji: '🎬', name: 'Youtube Video Downloader', keywords: ['youtube downloader', 'video downloader', 'youtube video download', 'download video'] },
       { emoji: '🎯', name: 'Interview Preparation Platform', keywords: ['interview', 'interview preparation', 'mock interview'] },
       { emoji: '🔄', name: 'Paraphrasing Tool', keywords: ['paraphrase', 'paraphrasing', 'rewrite', 'rephrase'] },
+      { emoji: '🧑‍🚀', name: 'AI Interview Pro – All-in-One Interview Prep Platform', keywords: ['ai interview pro', 'ai interview', 'interview pro', 'face to face ai interviewer', 'ai mock interview platform', 'resume ats ai interview'] },
       { emoji: '📊', name: 'PPT To PDF Converter', keywords: ['ppt to pdf', 'powerpoint to pdf'] },
       { emoji: '📑', name: 'PDF to PPT Converter', keywords: ['pdf to ppt', 'pdf to powerpoint'] }
     ];

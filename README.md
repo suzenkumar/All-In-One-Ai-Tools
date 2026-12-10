@@ -34,6 +34,7 @@
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
+- [Cloud Sign-in (Google)](#cloud-sign-in-google)
 - [Security](#security)
 - [Deployment](#deployment)
 - [Recognition & Achievements](#recognition--achievements)
@@ -62,7 +63,8 @@ The project is built as a **lightweight static website** (HTML, CSS and vanilla 
 - ⚡ **Installable PWA** — add to your home screen and use it like a native app
 - 🤖 **AI Study Assistant** chat widget on every page
 - ⏱️ **Built-in Pomodoro timer** for focused study sessions
-- 🔐 **Hardened demo accounts** — PBKDF2 password hashing, rate limiting, optional TOTP 2FA and expiring sessions
+- 🔐 **Hardened accounts** — PBKDF2 password hashing, rate limiting, optional TOTP 2FA and expiring sessions, plus optional Google cloud sign-in
+- ☁️ **Cross-device cloud accounts** — switch on Firebase (free) to store profiles online and sign in from any device
 - 🔎 **SEO-ready** — JSON-LD structured data, Open Graph, sitemap and robots.txt
 - ♿ **Accessible** — skip link, ARIA labels, keyboard-friendly controls
 - 📦 **Android APK** available for offline-friendly access
@@ -176,6 +178,7 @@ All tools open with a single click from the dashboard. Some run locally inside t
 ```text
 All-In-One-Ai-Tools/
 ├── index.html                  # Main dashboard — hero, tools, demo, FAQ, team
+├── firebase-config.js          # Optional Firebase keys for Google cloud sign-in
 ├── style.css                   # (Reserved) shared stylesheet
 ├── script.js                   # (Legacy) small modal helpers
 ├── favicon.svg                 # Site icon
@@ -255,24 +258,86 @@ Open the site in Chrome or Edge, then use **Install App** / **Add to Home Screen
 
 ---
 
+## Cloud Sign-in (Google)
+
+Out of the box the site uses **local, device-only accounts** (passwords hashed with PBKDF2 in the browser). To enable real **Google sign-in** and make email + password accounts work **across devices**, connect a free **Firebase** project. No account data leaves the browser until you add a config.
+
+### 1. Create the free backend
+
+1. Go to the [Firebase console](https://console.firebase.google.com/) and create a project (the **Spark / free** plan is enough).
+2. Open **Project settings → General → Your apps**, add a **Web app** (`</>`), and copy the `firebaseConfig` values.
+3. Paste them into [`firebase-config.js`](firebase-config.js):
+
+   ```js
+   window.FIREBASE_CONFIG = {
+     apiKey: "…",
+     authDomain: "your-project.firebaseapp.com",
+     projectId: "your-project",
+     storageBucket: "your-project.appspot.com",
+     messagingSenderId: "…",
+     appId: "…"
+   };
+   ```
+
+4. **Authentication → Sign-in method**: enable **Email/Password** and **Google**.
+5. **Authentication → Settings → Authorized domains**: `localhost` is already there. Add `127.0.0.1` if you preview that way, plus your deployed domain (for example `your-project.vercel.app`).
+6. **Firestore Database → Create database** (production mode), then paste these rules under the **Rules** tab:
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       // A signed-in user can read/write only their own profile.
+       match /users/{uid} {
+         allow read, write: if request.auth != null && request.auth.uid == uid;
+       }
+       // Username -> uid map, used to keep User IDs unique. Only signed-in
+       // users can read it, so User IDs are not publicly enumerable.
+       match /usernames/{username} {
+         allow read: if request.auth != null;
+         allow create: if request.auth != null
+           && request.resource.data.uid == request.auth.uid;
+         allow update, delete: if request.auth != null
+           && resource.data.uid == request.auth.uid;
+       }
+     }
+   }
+   ```
+
+7. Reload the page. The Google button now opens the real Google consent screen, and profiles are stored in Firestore.
+
+### How it behaves
+
+- **Google**: Firebase handles the OAuth flow. A profile is created in `users/{uid}` the first time, and a unique User ID is generated from the email/display name.
+- **Email + password**: Firebase stores the credential; the profile (User ID, name, email) goes to Firestore. Sign in with the **account email** (the User ID is shown in the dashboard and kept unique). The 12-character password policy, breach check and generic error messages still apply.
+- **Cross-device**: Firebase sessions persist. Sign in on another device with the same Google account, or with your email + password.
+- **No config**: the original local PBKDF2 demo keeps working and the Google button shows a setup message.
+- **Switching modes**: once Firebase is configured, accounts are created in Firebase. Accounts that already existed only in this browser are not uploaded automatically — register again (with a different User ID if yours is taken) to move to the cloud.
+- **Security rules**: each user can only read/write their own profile. Never loosen the rules to `allow read, write: if true` — that would expose every profile.
+
+> Free-tier limits (Spark): Firestore includes 1 GiB storage, 50k reads and 20k writes per day. That is ample for a student demo.
+
+---
+
 ## Security
 
-> **Demo notice:** this repository is a static front-end. Accounts and sessions live in the browser (`localStorage` / `sessionStorage`), not on a server. Do not use a real, reused password here. A production deployment should move authentication to a backend.
+> **Demo notice:** this repository is a static front-end. By default accounts and sessions live in the browser (`localStorage` / `sessionStorage`), not on a server. Do not use a real, reused password here. When cloud sign-in is configured, credentials are handled by Firebase Auth and profiles are stored in Firestore.
 
 ### Implemented in this project
 
 | Control | How it works here |
 | --- | --- |
-| Password hashing | Salted **PBKDF2-SHA-256** with 210,000 iterations via the Web Crypto API. Plain-text passwords are never stored. Legacy demo hashes are upgraded transparently on the next successful sign-in. |
+| Cloud accounts (optional) | **Firebase Auth + Firestore** — real Google OAuth and email/password accounts with profiles stored online, so the same account signs in on any device. Enabled only when `firebase-config.js` is filled in; profiles are protected by per-user Firestore rules. |
+| Password hashing (local mode) | Salted **PBKDF2-SHA-256** with 210,000 iterations via the Web Crypto API. Plain-text passwords are never stored. Legacy demo hashes are upgraded transparently on the next successful sign-in. |
 | Strong password policy | Minimum 12 characters (128 max), at least 3 of uppercase / lowercase / number / symbol, passphrases supported. Common passwords (with symbols stripped) and passwords containing your ID, name or email are rejected. |
 | Breached-password check | Registration checks the password against **Have I Been Pwned** using its k-anonymity range API, so only the first 5 SHA-1 characters leave the browser. The check fails open when offline. |
-| Duplicate accounts | Both User ID and email are checked before an account is created. |
+| Duplicate accounts | User ID and email uniqueness are checked before an account is created (Firestore username documents in cloud mode). |
 | Input validation | User ID, email and full name are validated on the client before use; all rendered user content is HTML-escaped. |
 | Password visibility | Show/hide toggle, Caps Lock warning, paste is intentionally allowed (password managers), copying/cutting a password field is blocked. |
 | Rate limiting & lockout | Failed logins add progressive delays. After 5 failures the account locks for 30 seconds, doubling up to 15 minutes. Invalid 2FA codes are limited separately. |
 | Generic errors | Sign-in always reports “Invalid User ID or password.” so accounts cannot be enumerated. |
-| Secure sessions | 256-bit random session tokens, rotated on every login, with an 8-hour expiry. “Remember me” uses `localStorage` for 7 days; otherwise the session lives in `sessionStorage` and ends with the browser session. Old token-less sessions are discarded. |
-| MFA / 2FA | Optional **TOTP** enrolment for Google Authenticator, Authy, etc., plus a one-time recovery code. Verify with ±1 time step. |
+| Secure sessions | 256-bit random session tokens, rotated on every login, with an 8-hour expiry. “Remember me” uses `localStorage` for 7 days; otherwise the session lives in `sessionStorage` and ends with the browser session. Old token-less sessions are discarded. Firebase persistence is used in cloud mode. |
+| MFA / 2FA (local mode) | Optional **TOTP** enrolment for Google Authenticator, Authy, etc., plus a one-time recovery code. Verify with ±1 time step. In cloud mode, use the identity provider's MFA (Google) or configure Firebase MFA. |
 | CAPTCHA-style challenge | A lightweight human check appears after repeated login failures and on registration, together with a hidden honeypot field. This is a speed bump, not real bot detection. |
 | HTTPS awareness | A warning is shown when the page is served over plain HTTP on a non-local host. |
 | XSS protection | User names and chat input are escaped before rendering; authentication messages use `textContent`. |
@@ -280,7 +345,7 @@ Open the site in Chrome or Edge, then use **Install App** / **Add to Home Screen
 
 ### Requires a backend in production
 
-These items from the security checklist cannot be enforced by static browser code alone:
+These items from the security checklist cannot be enforced by static browser code alone (cloud mode covers credential storage and cross-device sessions, but the rest still needs configuration):
 
 - **Argon2id/bcrypt server-side hashing** — recommended over the browser-side PBKDF2 demo.
 - **Email and phone verification** (one-time links / OTP delivery).
