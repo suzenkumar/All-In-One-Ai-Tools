@@ -1,0 +1,4 @@
+# Local-only dependencies and dev workspaces not part of the static site
+ai-interview-pro
+.git
+.env*

@@ -5,12 +5,12 @@
 <h1 align="center">All In One AI Tools</h1>
 
 <p align="center">
-  <strong>47+ free AI-powered study tools for students — in one beautiful dashboard.</strong><br>
+  <strong>49+ free AI-powered study tools for students — in one beautiful dashboard.</strong><br>
   Grammar checker, AI tutor, resume builder, math solver, plagiarism checker, notes, planners and much more.
 </p>
 
 <p align="center">
-  <a href="https://student-ai-tools.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Visit-00C2B2?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"></a>
+  <a href="https://all-in-one-ai-tools-nine.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Visit-00C2B2?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"></a>
   <a href="StudentAITools.apk"><img src="https://img.shields.io/badge/Android_App-Download-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android App"></a>
   <a href="report/All%20IN%20ONE%20AI%20TOOLS%20(Group%203).pdf"><img src="https://img.shields.io/badge/Project_Report-PDF-EA4335?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Project Report"></a>
 </p>
@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/PWA-Installable-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA">
-  <img src="https://img.shields.io/badge/Tools-47%2B-6A00FF?style=flat-square" alt="47+ tools">
+  <img src="https://img.shields.io/badge/Tools-49%2B-6A00FF?style=flat-square" alt="49+ tools">
   <img src="https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
 </p>
 
@@ -48,7 +48,7 @@
 
 ## About the Project
 
-**All In One AI Tools** is a student-first productivity platform that brings **47+ AI-powered utilities** together in a single, fast and modern dashboard. Instead of juggling a dozen different websites, students can write, study, calculate, design and organise — all from one place.
+**All In One AI Tools** is a student-first productivity platform that brings **49+ AI-powered utilities** together in a single, fast and modern dashboard. Instead of juggling a dozen different websites, students can write, study, calculate, design and organise — all from one place.
 
 The project is built as a **lightweight static website** (HTML, CSS and vanilla JavaScript) with a neon glassmorphism UI, smooth animations, dark mode by default, and a fully responsive layout that works on phones, tablets and desktops.
 
@@ -56,7 +56,7 @@ The project is built as a **lightweight static website** (HTML, CSS and vanilla 
 
 ### Highlights
 
-- 🧰 **47+ tools** in one dashboard, searchable and filterable by category
+- 🧰 **49+ tools** in one dashboard, searchable and filterable by category
 - 📑 **21 PDF tools** — merge, split, compress, convert, edit, sign, protect and repair PDFs
 - 🎨 **Modern UI** — dark neon theme, mesh gradients, glass cards and micro-animations
 - 📱 **Fully responsive** — mobile-first layout with a slide-out navigation menu
@@ -65,6 +65,7 @@ The project is built as a **lightweight static website** (HTML, CSS and vanilla 
 - ⏱️ **Built-in Pomodoro timer** for focused study sessions
 - 🔐 **Hardened accounts** — PBKDF2 password hashing, rate limiting, optional TOTP 2FA and expiring sessions, plus optional Google cloud sign-in
 - ☁️ **Cross-device cloud accounts** — switch on Firebase (free) to store profiles online and sign in from any device
+- 🔄 **Automatic account sync** — favorites, recent activity, usage counts and preferences sync in real time across tabs and devices through one shared data layer (`cloud-sync.js`)
 - 🔎 **SEO-ready** — JSON-LD structured data, Open Graph, sitemap and robots.txt
 - ♿ **Accessible** — skip link, ARIA labels, keyboard-friendly controls
 - 📦 **Android APK** available for offline-friendly access
@@ -90,7 +91,7 @@ All tools open with a single click from the dashboard. Some run locally inside t
 | Tool | Description |
 | --- | --- |
 | [Grammar Checker](<ALL TOOLS FOLDER/grammer Checker/index.html>) | Fix spelling, grammar and punctuation in seconds. |
-| [Plagiarism Checker](https://piligrim-checker.vercel.app/) | Scan essays and assignments for originality. |
+| [Plagiarism Checker & AI Detector](https://piligrim-checker.vercel.app/) | Scan essays and assignments for originality and estimate AI-generated text (Quetext API). |
 | [Word Counter](https://word-counter-sage.vercel.app/) | Count words, characters, sentences and reading time. |
 | [Text Summarizer](https://text-summarizer-lake-ten.vercel.app/) | Turn long articles into short, clear summaries. |
 | [Essay & YouTube Description Generator](https://essay-and-youtube-description-gener-ten.vercel.app/) | Draft essays, outlines and video descriptions. |
@@ -311,6 +312,7 @@ Out of the box the site uses **local, device-only accounts** (passwords hashed w
 - **Google**: Firebase handles the OAuth flow. A profile is created in `users/{uid}` the first time, and a unique User ID is generated from the email/display name.
 - **Email + password**: Firebase stores the credential; the profile (User ID, name, email) goes to Firestore. Sign in with the **account email** (the User ID is shown in the dashboard and kept unique). The 12-character password policy, breach check and generic error messages still apply.
 - **Cross-device**: Firebase sessions persist. Sign in on another device with the same Google account, or with your email + password.
+- **Automatic sync**: once signed in, `cloud-sync.js` merges your dashboard data (favorites, recent tools, launch counts and preferences) into `users/{uid}.dashboard` and listens for changes in real time. Updates made on the site or the dashboard appear on every signed-in tab and device, and offline edits are replayed when the connection returns.
 - **No config**: the original local PBKDF2 demo keeps working and the Google button shows a setup message.
 - **Switching modes**: once Firebase is configured, accounts are created in Firebase. Accounts that already existed only in this browser are not uploaded automatically — register again (with a different User ID if yours is taken) to move to the cloud.
 - **Security rules**: each user can only read/write their own profile. Never loosen the rules to `allow read, write: if true` — that would expose every profile.

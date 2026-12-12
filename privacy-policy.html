@@ -377,8 +377,9 @@
       <h2><i class="fas fa-database"></i> 2. Information We Collect</h2>
       <p><strong>Account Information</strong> — Without cloud sign-in, your chosen User ID, email address and full name are saved in your browser. Your password is stored only as a salted <strong>PBKDF2-SHA-256</strong> hash, never as plain text. Optional 2FA secrets and hashed recovery codes are also stored locally.</p>
       <p><strong>Cloud accounts (optional)</strong> — If the site owner configures the free Firebase integration, email/password credentials are handled by <strong>Firebase Authentication</strong> and your User ID, email, name and sign-in provider are stored in <strong>Google Cloud Firestore</strong>. Google also processes the sign-in when you use the Google button. Firestore rules restrict each profile so only its owner can read or write it. If the owner does not configure Firebase, nothing is uploaded.</p>
+      <p><strong>Automatic cloud sync (optional)</strong> — For Firebase accounts, your dashboard data — favorite tools, recent activity, launch counts and display preferences — is stored in the same owner-only Firestore document (<code>users/{uid}.dashboard</code>) so it follows you across devices. Local device accounts keep this data in your browser only.</p>
       <p><strong>Usage Information</strong> — Study progress such as quiz scores and streaks, when present, is saved in your browser's local storage.</p>
-      <p><strong>Content You Provide</strong> — Text you type into a tool stays in the page/browser; this static demo has no backend to upload it to.</p>
+      <p><strong>Content You Provide</strong> — Most tools run entirely in your browser, so text you type stays on your device. The <strong>Plagiarism Checker &amp; AI Detector</strong> is the exception: the text you submit is sent to the <strong>Quetext</strong> API so it can be analyzed. Do not paste confidential or sensitive material into that tool.</p>
       <p><strong>Technical Information</strong> — No analytics or tracking scripts are bundled with this demo. Your hosting provider may keep standard access logs, and Firebase may keep authentication logs when cloud sign-in is enabled.</p>
     </section>
 
@@ -417,6 +418,7 @@
     <section class="policy-section">
       <h2><i class="fas fa-handshake"></i> 6. Third-Party Services</h2>
       <p>Some tool cards link out to third-party websites (for example the PDF tools hosted by iLovePDF). Once you follow such a link, that site's own privacy policy applies. This demo does not send your stored account data to those sites.</p>
+      <p>The <strong>Plagiarism Checker &amp; AI Detector</strong> uses the <strong>Quetext</strong> API. The text you paste is sent to Quetext to produce the similarity or AI-detection report, and the report is deleted from Quetext after the result is displayed. Quetext's own privacy policy applies to that processing. Your local or Firebase account data is not sent with the check.</p>
       <p>If the site owner enables cloud sign-in, account authentication and cloud storage are provided by <strong>Google Firebase</strong> (Firebase Authentication and Cloud Firestore), and the Google sign-in button involves that provider. Their privacy policies apply to that processing. Without that configuration, none of these services receive your account data.</p>
       <p>We are not responsible for the content or privacy practices of external websites you visit through links on our platform.</p>
     </section>
